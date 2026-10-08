@@ -741,7 +741,6 @@ const EVENTS_DATA: EventDetail[] = [
     image: "https://res.cloudinary.com/datad8tms/image/upload/v1787605810/PARKRAISER_jjorbn.png",
     imageAlt: "Park Raiser Event Placeholder"
   },
-  */
   {
     id: "park-raiser-2",
     date: "October 3, 2026",
@@ -753,6 +752,7 @@ const EVENTS_DATA: EventDetail[] = [
     image: "https://res.cloudinary.com/datad8tms/image/upload/v1787605810/PARKRAISER_jjorbn.png",
     imageAlt: "Park Raiser 2 Event Placeholder"
   }
+  */
 ];
 
 // Custom Left-Facing School Bus Profile Icon
@@ -1072,7 +1072,7 @@ const Website: React.FC = () => {
                    <span className="pt-[2px]">Learn More</span>
                  </button>
                  <button 
-                   onClick={() => window.open('https://givebutter.com/c/park-raiser-m7eg45/auction?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAcGRvZgJleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAacHtw_9UZJ4qT9W4vzlJelR2SqAFtgq7WUSZ02EBD4GZissizWYmSYL_qyhhw_aem_FE5KHo_X0Dearpwnq_-t9Q', '_blank', 'noopener,noreferrer')}
+                   onClick={() => window.open('https://givebutter.com/c/park-raiser-copy-m6hgx2/auction', '_blank', 'noopener,noreferrer')}
                    className="border-2 border-black px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider hover:bg-black hover:text-white transition-colors flex items-center justify-center leading-none focus:ring-4 focus:ring-zinc-300 focus:outline-none focus-visible:ring-4"
                    aria-label="View the auction (opens in new tab)"
                  >
@@ -1814,13 +1814,15 @@ const Website: React.FC = () => {
                     Upcoming<br/>Events
                   </h2>
                </div>
-               <button 
-                onClick={() => setIsEventsModalOpen(true)}
-                className="hidden md:flex items-center gap-2 font-bold uppercase tracking-wider hover:translate-x-2 transition-transform focus:outline-none focus:underline"
-                aria-label={`View full calendar, ${EVENTS_DATA.length} events`}
-               >
-                 Full Calendar ({EVENTS_DATA.length}) <ArrowRight size={16} />
-               </button>
+               {EVENTS_DATA.length > 0 && (
+                 <button 
+                  onClick={() => setIsEventsModalOpen(true)}
+                  className="hidden md:flex items-center gap-2 font-bold uppercase tracking-wider hover:translate-x-2 transition-transform focus:outline-none focus:underline"
+                  aria-label={`View full calendar, ${EVENTS_DATA.length} events`}
+                 >
+                   Full Calendar ({EVENTS_DATA.length}) <ArrowRight size={16} />
+                 </button>
+               )}
             </div>
 
             {EVENTS_DATA.length > 0 ? (
@@ -1869,8 +1871,7 @@ const Website: React.FC = () => {
             ) : (
                 <div className="flex flex-col items-center justify-center py-24 border-2 border-dashed border-black/10 rounded-2xl bg-white/50">
                     <Calendar size={48} className="text-zinc-700 mb-4" />
-                    {/* Updated color for accessibility: text-zinc-400 -> text-zinc-700 */}
-                    <p className="text-xl font-bold text-zinc-700 uppercase tracking-widest">No Upcoming Events</p>
+                    <p className="text-xl font-bold text-zinc-700 uppercase tracking-widest">Coming Soon</p>
                 </div>
             )}
           </div>

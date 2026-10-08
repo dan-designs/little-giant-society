@@ -1,5 +1,6 @@
 {
   "name": "Little Giant Society v3.0",
-  "description": "",
-  "requestFramePermissions": []
+  "description": "Little Giant Society - Community art park, public creative initiatives, and cultural programs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
