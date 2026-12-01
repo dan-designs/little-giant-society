@@ -75,14 +75,18 @@ const BUS_LABELS = [
 
 const PARTNER_LOGOS = [
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/FallLine_zh1gia.avif", alt: "Fall Line logo rendered in white, stylized architectural lettering." },
-  { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/Gallery5_frdtns.avif", alt: "Gallery 5 logo rendered in white sans-serif text." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/Manchester_Alliance_kfpqog.avif", alt: "Manchester Alliance logo rendered in white, featuring the organization name and monogram." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/Supply_fbkorw.avif", alt: "Supply logo rendered in white, featuring a stylized letter 'S' inside a circular emblem." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/Veil_w4myou.avif", alt: "The Veil logo rendered in white, featuring the name inside a circular floral border." }
 ];
 
+const SECONDARY_PARTNER_LOGOS = [
+  { src: "/assets/aistudio/sportsbackers_f0d8314d.png", alt: "Sports Backers logo rendered in white, featuring a stylized running figure beside bold text.", paddingClass: "p-4 md:p-5" },
+  { src: "/assets/aistudio/ABDA_LOGO_50308157.png", alt: "Arts District Business Alliance logo rendered in white, featuring a storefront icon inside a circular badge.", paddingClass: "p-3 md:p-4" },
+  { src: "/assets/aistudio/EconDev_1_c29e7d3a.png", alt: "RichmondVA Economic Development logo rendered in white, featuring an abstract 'R' emblem beside text.", paddingClass: "p-1" }
+];
+
 const SPONSOR_LOGOS = [
-  { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276532/AndDimSum_meazig.avif", alt: "& Dim Sum logo rendered in white, featuring vertically stacked stylized typography." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276532/Atlantic_Union_Bank_logoSQ_wqyvmg.avif", alt: "Atlantic Union Bank logo rendered in white text." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276532/Bombolini_uqkk7h.avif", alt: "Bombolini Pasta logo rendered in white, featuring a vintage western-style font." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276534/CNTR_oqgdwl.avif", alt: "CNTR logo rendered in white, featuring stylized text below a geometric peak icon." },
@@ -90,6 +94,7 @@ const SPONSOR_LOGOS = [
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276533/Dawnstar_jhh6fu.avif", alt: "Dawnstar Video Games logo rendered in white, featuring a stylized sunrise icon." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276534/Envelope_p0tagc.avif", alt: "ENVELOPE logo rendered in white sans-serif text." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766278510/FoyerGallery_nvpbww.avif", alt: "Foyer Gallery logo rendered in white, featuring large lowercase serif lettering." },
+  { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276531/Gallery5_frdtns.avif", alt: "Gallery 5 logo rendered in white sans-serif text." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276534/ILYSM_ecg3zl.avif", alt: "ILYSM Books logo rendered in white, featuring stylized bubble-letter typography." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276532/LivelyHarper_b51lnh.avif", alt: "Lively Harper logo rendered in white, featuring the text 'environmental sculpture' and an abstract icon." },
   { src: "https://res.cloudinary.com/datad8tms/image/upload/v1766276535/RPAA_hvtuke.avif", alt: "Richmond Performing Arts Alliance logo rendered in white, featuring the acronym RPAA." },
@@ -442,19 +447,6 @@ These things are tangible and quantifiable. They affect everyone in Richmond, ev
   link: "https://rvamag.com/opinion-editorial/letters-to-the-editor/letter-to-the-editor-democracy-on-a-budget.html"
 };
 
-// Tenth Specific News Item
-const ARTICLE_10: NewsItem = {
-  id: 10,
-  title: "(Interview) RVA MAG. Ian C. Hess on Painting Myths, Selling Dreams, and Surviving Richmond",
-  author: "R. Anthony Harris",
-  date: "Jan 3, 2025 | 3:56 PM EST",
-  preview: "Back in January, our President and Director, Ian C. Hess sat down for an interview with RVA Mag to discuss his work, his career as an artist, and to dive into the details and goals he has for Little Giant Society and Richmonds first Public Art Park!",
-  content: `Back in January, our President and Director, Ian C. Hess sat down for an interview with RVA Mag to discuss his work, his career as an artist, and to dive into the details and goals he has for Little Giant Society and Richmonds first Public Art Park!`,
-  image: "https://res.cloudinary.com/datad8tms/image/upload/v1767545723/Article1_uleejt.avif",
-  imageAlt: "Split image: Black and white profile of Ian C. Hess alongside a painting of a blue, starry-hooded classical bust.",
-  link: "https://rvamag.com/art/ian-hess-on-painting-myths-selling-dreams-and-surviving-richmond.html"
-};
-
 const ARTICLE_11: NewsItem = {
   id: 11,
   title: "(ARTICLE) NON-PROFIT PROPOSES VISION FOR RICHMOND’S FIRST PUBLIC ART PARK",
@@ -714,7 +706,6 @@ const NEWS_DATA: NewsItem[] = [
     ARTICLE_3, // May 19 2025
     ARTICLE_9, // May 13 2025
     LATEST_NEWS_ITEM, // Feb 3 2025
-    ARTICLE_10, // Jan 3 2025
     ARTICLE_2, // Apr 22 2024
     ...MOCK_NEWS_DATA
 ];
@@ -1070,13 +1061,6 @@ const Website: React.FC = () => {
                    aria-label="Learn more about the proposal"
                  >
                    <span className="pt-[2px]">Learn More</span>
-                 </button>
-                 <button 
-                   onClick={() => window.open('https://givebutter.com/c/park-raiser-copy-m6hgx2/auction', '_blank', 'noopener,noreferrer')}
-                   className="border-2 border-black px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider hover:bg-black hover:text-white transition-colors flex items-center justify-center leading-none focus:ring-4 focus:ring-zinc-300 focus:outline-none focus-visible:ring-4"
-                   aria-label="View the auction (opens in new tab)"
-                 >
-                   <span className="pt-[2px]">View Auction</span>
                  </button>
               </div>
             </div>
@@ -1681,7 +1665,7 @@ const Website: React.FC = () => {
         <section id="sponsors" className="min-h-screen flex flex-col items-center justify-center px-6 py-16 md:py-24 bg-white scroll-mt-20">
           <div className="max-w-7xl mx-auto w-full space-y-16 md:space-y-32">
             
-            {/* PARTNERS BLOCK (Top - 5 Logos) */}
+            {/* PARTNERS BLOCK (Top - 4 Logos + 3 Logos Below) */}
             <div>
                 <div className="text-center mb-8 md:mb-12">
                    <div className="inline-flex items-center justify-center p-3 bg-zinc-100 rounded-full mb-6">
@@ -1692,12 +1676,21 @@ const Website: React.FC = () => {
                    </h2>
                 </div>
 
-                <div className="flex flex-wrap justify-center gap-4 md:gap-8">
-                   {PARTNER_LOGOS.map((partner, i) => (
-                     <div key={i} className="group w-[calc(50%-0.5rem)] md:w-[calc(20%-1.6rem)] aspect-[4/3] bg-[#105CB3] flex items-center justify-center transition-all duration-500 hover:bg-blue-950 hover:shadow-lg border border-transparent hover:border-black/5 rounded-lg p-1">
-                        <img src={partner.src} alt={partner.alt} className="w-full h-full object-contain transition-all duration-500" />
-                     </div>
-                   ))}
+                <div className="space-y-4 md:space-y-8">
+                  <div className="flex flex-wrap justify-center gap-4 md:gap-8">
+                     {PARTNER_LOGOS.map((partner, i) => (
+                       <div key={i} className="group w-[calc(50%-0.5rem)] md:w-[calc(20%-1.6rem)] aspect-[4/3] bg-[#105CB3] flex items-center justify-center transition-all duration-500 hover:bg-blue-950 hover:shadow-lg border border-transparent hover:border-black/5 rounded-lg p-1">
+                          <img src={partner.src} alt={partner.alt} className="w-full h-full object-contain transition-all duration-500" />
+                       </div>
+                     ))}
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-4 md:gap-8">
+                     {SECONDARY_PARTNER_LOGOS.map((partner, i) => (
+                       <div key={i} className={`group w-[calc(50%-0.5rem)] md:w-[calc(20%-1.6rem)] aspect-[4/3] bg-[#105CB3] flex items-center justify-center transition-all duration-500 hover:bg-blue-950 hover:shadow-lg border border-transparent hover:border-black/5 rounded-lg ${partner.paddingClass}`}>
+                          <img src={partner.src} alt={partner.alt} className="w-full h-full object-contain transition-all duration-500" />
+                       </div>
+                     ))}
+                  </div>
                 </div>
             </div>
 
